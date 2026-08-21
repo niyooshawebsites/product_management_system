@@ -86,6 +86,16 @@ wheels = [
 ]
 
 [[package]]
+name = "flask-email"
+version = "1.4.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "blinker" },
+    { name = "flask" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9a/9d/0786c1921b8f9874b2befd574d78703f50b0c566e703b4b199ca73b857f8/Flask-Email-1.4.4.tar.gz", hash = "sha256:773f0fb4e13191da43c111a00399cb070a0b978b4047786d5479d5dde0469f6b", size = 33055, upload-time = "2013-06-19T13:11:49.19Z" }
+
+[[package]]
 name = "flask-login"
 version = "0.6.3"
 source = { registry = "https://pypi.org/simple" }
@@ -377,6 +387,7 @@ source = { editable = "." }
 dependencies = [
     { name = "email-validator" },
     { name = "flask" },
+    { name = "flask-email" },
     { name = "flask-login" },
     { name = "flask-migrate" },
     { name = "flask-sqlalchemy" },
@@ -390,6 +401,7 @@ dependencies = [
 requires-dist = [
     { name = "email-validator", specifier = ">=2.3.0" },
     { name = "flask", specifier = ">=3.1.3" },
+    { name = "flask-email", specifier = ">=1.4.4" },
     { name = "flask-login", specifier = ">=0.6.3" },
     { name = "flask-migrate", specifier = ">=4.1.0" },
     { name = "flask-sqlalchemy", specifier = ">=3.1.1" },
