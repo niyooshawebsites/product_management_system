@@ -50,6 +50,7 @@ class ProductImage(db.Model):
         back_populates = "images"
     )
     
+    # only one feature image per product 
     __table_args__ = (
         db.Index(
             "uq_product_feature_image",

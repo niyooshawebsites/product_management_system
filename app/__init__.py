@@ -1,5 +1,6 @@
 from flask import Flask
 from .extensions import db, migrate, login_manager, csrf, mail
+from .config import Config
 
 def create_app(class_config = Config):
     app = Flask(__name__)
