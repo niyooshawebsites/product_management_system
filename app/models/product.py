@@ -12,10 +12,11 @@ class Product(db.Model):
     title = db.Column(
         db.String(255),
         unique = True,
+        nullable = False
     )
     
     description = db.Column(
-        db.Text(),
+        db.Text,
         nullable = False
     )
     
@@ -36,13 +37,13 @@ class Product(db.Model):
     
     created_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
         nullable  = False
     )
     
     updated_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
-        onupdate = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
+        onupdate = lambda: datetime.now(timezone.utc),
         nullable = False
     )

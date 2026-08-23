@@ -1,16 +1,13 @@
-import os
-from dotenv import load_dotenv
 from itsdangerous import BadSignature, SignatureExpired
 from itsdangerous import URLSafeTimedSerializer
-
-load_dotenv()
+from flask import current_app
 
 
 def _get_serializer() -> URLSafeTimedSerializer:
     """Create a token serializer using the application's secret key."""
 
     return URLSafeTimedSerializer(
-        os.getenv("SECRET_KEY")
+        current_app.config["SECRET_KEY"]
     )
 
 

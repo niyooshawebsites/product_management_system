@@ -9,6 +9,7 @@ from flask import (
 from app.models.user import User
 
 from . import auth_bp
+
 from .forms import (
     ForgotPasswordForm,
     LoginForm,
@@ -28,6 +29,9 @@ from .tokens import (
     verify_password_reset_token,
 )
 
+from flask import Blueprint
+
+auth_bp = Blueprint("auth", __name__, url_prefix="auth")
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():

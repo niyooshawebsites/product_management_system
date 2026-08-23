@@ -1,8 +1,8 @@
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class ProductImage(db.Model):
-    __tablelname__ = "product_images"
+    __tablename__ = "product_images"
     
     id = db.Column(
         db.Integer,
@@ -20,7 +20,7 @@ class ProductImage(db.Model):
         nullable = False
     )
     
-    is_feature = db.Column(
+    is_featured = db.Column(
         db.Boolean,
         default = False,
         nullable = False
@@ -34,14 +34,14 @@ class ProductImage(db.Model):
     
     created_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
         nullable = False
     )
     
     updated_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
-        onupdate = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
+        onupdate = lambda: datetime.now(timezone.utc),
         nullable = False
     )
     
@@ -56,6 +56,6 @@ class ProductImage(db.Model):
             "uq_product_feature_image",
             "product_id",
             unique = True,
-            postgresql_where = db.text("is_feature = True")
+            postgresql_where = db.text("is_featured = True")
         )
     )

@@ -26,15 +26,20 @@ class User(db.Model):
         nullable = False
     )
     
+    is_verified = db.Column(
+        db.Boolean,
+        default = False
+    )
+    
     created_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
         nullable = False
     )
     
     updated_at = db.Column(
         db.DateTime(timezone = True),
-        default = lambda: datetime.now(timezone = True),
-        onupdate = lambda: datetime.now(timezone = True),
+        default = lambda: datetime.now(timezone.utc),
+        onupdate = lambda: datetime.now(timezone.utc),
         nullable = False
     )

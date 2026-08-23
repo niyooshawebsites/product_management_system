@@ -1,6 +1,6 @@
 from flask import current_app, render_template, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
-from flask_email import EmailMessage
+from flask_mail import Mail
 
 from app.extensions import db
 from app.models.user import User
@@ -30,7 +30,6 @@ def register_user(email: str, password: str) -> User:
         email=email,
         password_hash=generate_password_hash(password),
         is_verified=False,
-        is_active=True,
     )
 
     db.session.add(user)
@@ -53,9 +52,6 @@ def authenticate_user(email: str, password: str) -> User | None:
     user = User.query.filter_by(email=email).first()
 
     if user is None:
-        return None
-
-    if not user.is_active:
         return None
 
     if not check_password_hash(user.password_hash, password):
@@ -116,7 +112,7 @@ def send_verification_email(user: User) -> None:
 
     verification_url = create_email_verification_url(user)
 
-    message = EmailMessage(
+    message = Mail(
         subject="Verify your email address",
         recipients=[user.email],
     )
@@ -136,7 +132,7 @@ def send_password_reset_email(user: User) -> None:
 
     reset_url = create_password_reset_url(user)
 
-    message = EmailMessage(
+    message = Mail(
         subject="Reset your password",
         recipients=[user.email],
     )
