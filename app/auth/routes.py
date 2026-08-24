@@ -2,13 +2,10 @@ from flask import (
     flash,
     redirect,
     render_template,
-    session,
     url_for,
 )
 
 from app.models.user import User
-
-from . import auth_bp
 
 from .forms import (
     ForgotPasswordForm,
@@ -30,8 +27,9 @@ from .tokens import (
 )
 
 from flask import Blueprint
+from flask_login import login_user, logout_user
 
-auth_bp = Blueprint("auth", __name__, url_prefix="auth")
+auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
@@ -111,9 +109,7 @@ def login():
                 form=form,
             )
 
-        session.clear()
-
-        session["user_id"] = user.id
+        login_user(user)
 
         flash(
             "You have been logged in successfully.",
@@ -132,7 +128,7 @@ def login():
 def logout():
     """Log the current user out."""
 
-    session.clear()
+    logout_user()
 
     flash(
         "You have been logged out.",

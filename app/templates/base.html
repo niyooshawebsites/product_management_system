@@ -10,13 +10,17 @@
 </head>
 
 <body>
-    {% include '_header.html' %}
+    <div class="d-flex flex-column" style="min-height: 100vh;">
+        {% include 'components/_header.html' %}
 
-    {% block content %}
+        <main class="container">
+            {% block content %}
 
-    {% endblock %}
+            {% endblock %}
+        </main>
 
-    {% include '_footer.html' %}
+        {% include 'components/_footer.html' %}
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"

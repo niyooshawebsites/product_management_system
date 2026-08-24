@@ -1,7 +1,8 @@
+from flask_login import UserMixin
 from datetime import datetime, timezone
-from app.extensions import db
+from app.extensions import db, login_manager
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = 'users'
     
     id = db.Column(
@@ -43,3 +44,7 @@ class User(db.Model):
         onupdate = lambda: datetime.now(timezone.utc),
         nullable = False
     )
+    
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
